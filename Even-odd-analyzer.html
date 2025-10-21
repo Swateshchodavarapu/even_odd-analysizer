@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even-Odd Number Analyzer</title>
+    <style>
+          body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+#input-number {
+    padding: 10px;
+    width: 50%;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#analyze-btn {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#analyze-btn:hover {
+    background-color: #3e8e41;
+}
+
+.results {
+    margin-top: 20px;
+}
+
+#number-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#number-list li {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    animation: fadeIn 0.5s;
+}
+
+#number-list li:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+#number-list li:nth-child(odd) {
+    background-color: #fff;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Even-Odd Number Analyzer</h1>
+        <input type="number" id="input-number" placeholder="Enter a number">
+        <button id="analyze-btn">Analyze</button>
+        <div class="results">
+            <p id="even-count">Even numbers: 0</p>
+            <p id="odd-count">Odd numbers: 0</p>
+            <p id="divisible-by-5-count">Numbers divisible by 5: 0</p>
+            <ul id="number-list"></ul>
+        </div>
+    </div>
+    <script>const inputNumber = document.getElementById('input-number');
+const analyzeBtn = document.getElementById('analyze-btn');
+const evenCount = document.getElementById('even-count');
+const oddCount = document.getElementById('odd-count');
+const divisibleBy5Count = document.getElementById('divisible-by-5-count');
+const numberList = document.getElementById('number-list');
+
+analyzeBtn.addEventListener('click', () => {
+    const number = parseInt(inputNumber.value);
+    if (isNaN(number)) {
+        alert('Please enter a valid number');
+        return;
+    }
+
+    let even = 0;
+    let odd = 0;
+    let divisibleBy5 = 0;
+    numberList.innerHTML = '';
+
+    for (let i = 1; i <= number; i++) {
+        const li = document.createElement('li');
+        li.textContent = i;
+
+        if (i % 2 === 0) {
+            even++;
+            li.style.color = 'green';
+        } else {
+            odd++;
+            li.style.color = 'red';
+        }
+
+        if (i % 5 === 0) {
+            divisibleBy5++;
+            li.style.fontWeight = 'bold';
+            li.style.color = 'orange';
+
+        }
+
+        numberList.appendChild(li);
+    }
+
+    evenCount.textContent = `Even numbers: ${even}`;
+    oddCount.textContent = `Odd numbers: ${odd}`;
+    divisibleBy5Count.textContent = `Numbers divisible by 5: ${divisibleBy5}`;
+});
+</script>
+</body>
+</html>
+
+
+
